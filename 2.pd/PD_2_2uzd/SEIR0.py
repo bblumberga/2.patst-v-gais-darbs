@@ -39,32 +39,59 @@ class SEIR0:
         dIa = lmbda_1 * p_a * E1 - mu * Ia
         dR = mu * (I + Ia)
         return [dS, dE1, dE2, dI, dIa, dR]
+    
 
 
 def test_SEIR0():
 
     expected_du = [-0.12925, -0.20075, -0.302, 0.3, -0.068, 0.4]
+    model= SEIR0()
+    t=0
+    u=[1,1,1,1,1,1]
+    du=model(t, u)
+    assert np.allclose(du, expected_du, atol=1e-10)
 
-    raise NotImplementedError(
-        "Implement test_SEIR0 function."
-    )  # REMOVE THIS LINE WHEN IMPLEMENTING
+
 
 
 def solve_SEIR(model: SEIR0, T, N, S_0, E2_0):
+    t_limits = (0, T)   #definēts t sākuma un t beigu
+    u0 = [S_0, 0, E2_0, 0, 0, 0]  #definēti sākuma nosacījumi 
+    solver = RungeKutta4(model) #tiek izveidots solver, kas ar RungeKutta4 un iepriekš definēto modeli spēs atrisināt DV sistēmu
+    solver.set_initial_condition(u0) #ODESolver.py ir izveidota funkcija set_initial_condition(self, u0) kuru var izmantot DV sistēmas atrisināšanai ar prasītajiem sākuma nosacījumiem
+    t, u = solver.solve(t_limits, N) #invokes a solver to find a solution for a configured model  (https://docs.sympy.org/latest/modules/solvers/solvers.html)
 
-    raise NotImplementedError(
-        "Implement solve_SEIR function."
-    )  # REMOVE THIS LINE WHEN IMPLEMENTING
+    return t, u
+
+
+
+
 
 
 def plot_SEIR(t, u):
-    raise NotImplementedError(
-        "Implement plot_SEIR function."
-    )  # REMOVE THIS LINE WHEN IMPLEMENTING
+    plt.figure()
+    plt.plot(t, u[:, 0], label='S(t)')      #objektā SEIRO funkcijā __call__(self, t, u) tiek atgrieztas masīvu vērtības, kas tiek izmantotas kā mainīge
+    plt.plot(t, u[:, 3], label='I(t)')
+    plt.plot(t, u[:, 4], label='Ia(t)')
+    plt.plot(t, u[:, 5], label='R(t)')
+
+    plt.xlabel("time days")
+    plt.ylabel("people in each category")
+    plt.title("Solution of the SEEIIR model")
+    plt.legend()
+    plt.grid()
+    plt.show()
+
+
+
 
 
 if __name__ == "__main__":
     model = SEIR0(beta = 0.4)
-    raise NotImplementedError(
-        "Implement main block to test the SEIR0 model."
-    )  # REMOVE THIS LINE WHEN IMPLEMENTING
+    t, u= solve_SEIR(model, 200, 400, 5.5e6, 100)
+    plot_SEIR(t, u)
+
+
+
+
+
