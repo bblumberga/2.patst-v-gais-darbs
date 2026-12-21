@@ -1,1 +1,1 @@
-# 2.patst-v-gais-darbs
+# 2.patstavigais darbs
