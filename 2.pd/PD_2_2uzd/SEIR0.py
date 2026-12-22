@@ -59,7 +59,7 @@ def solve_SEIR(model: SEIR0, T, N, S_0, E2_0):
     u0 = [S_0, 0, E2_0, 0, 0, 0]  #definēti sākuma nosacījumi 
     solver = RungeKutta4(model) #tiek izveidots solver, kas ar RungeKutta4 un iepriekš definēto modeli spēs atrisināt DV sistēmu
     solver.set_initial_condition(u0) #ODESolver.py ir izveidota funkcija set_initial_condition(self, u0) kuru var izmantot DV sistēmas atrisināšanai ar prasītajiem sākuma nosacījumiem
-    t, u = solver.solve(t_limits, N) #invokes a solver to find a solution for a configured model  (https://docs.sympy.org/latest/modules/solvers/solvers.html)
+    t, u = solver.solve(t_limits, N) #caur .solve() un iepriekš definētā solver tiek atrisināts DV.  informācija ņemta no:(https://docs.sympy.org/latest/modules/solvers/solvers.html)
 
     return t, u
 
