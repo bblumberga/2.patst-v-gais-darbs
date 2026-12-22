@@ -18,7 +18,7 @@ class Beta:
 
 
     def _load_beta_schedule(self):
-        with open("beta_values.txt", encoding="utf-8") as f:
+        with open(self.filepath, encoding="utf-8") as f:
                 for rinda in f:
                     if not rinda or not rinda[0].isdigit():       #ja rindā nav locekļu vai nav skaitļu rindā, tad tiek izlaista rinda
                         continue
