@@ -20,7 +20,7 @@ class SEIR(SEIR0):
                 
         def __call__(self, t, u ):
             self.beta= self.beta_function(t)
-            return super().__call__(t, u)     # tiek izmantota super() klase, kas atgriež rezultātu no parent tās klases(SEIRO). Informācija ņemta no saites- https://stackoverflow.com/questions/44725483/what-exactly-does-super-return-in-python-3
+            return super().__call__(t, u)     # tiek izmantota super() klase, kas atgriež rezultātu no paren klases(SEIRO). Informācija ņemta no saites- https://stackoverflow.com/questions/44725483/what-exactly-does-super-return-in-python-3
              
 
 
@@ -91,10 +91,10 @@ if __name__ == "__main__":
     S_0 = 5.5e6, E2_0 = 100)
     plot_SEIR(t,u)
 
-I_max= max(u[:,3])
-print("I max vērtība:", I_max)
+    I_max= max(u[:,3])        #pievienota Imax atrašana
+    print("I max vērtība:", I_max)
 
 
-stacionara_aprupe= I_max*0.2
-gadijumu_skaits_kad_nepieciesams_ventilators= stacionara_aprupe* 0.05
-print("gadijumi, kad nepieciesams ventilators:", gadijumu_skaits_kad_nepieciesams_ventilators)
+    stacionara_aprupe= I_max*0.2
+    gadijumu_skaits_kad_nepieciesams_ventilators= stacionara_aprupe* 0.05
+    print("gadijumi, kad nepieciesams ventilators:", gadijumu_skaits_kad_nepieciesams_ventilators)
